@@ -15,10 +15,11 @@ const jetBrains_Mono = JetBrains_Mono({
 });
 
 const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+const isProduction = process.env.NODE_ENV === "production";
 
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
-    if (!posthogKey || posthog.__loaded) return;
+    if (!isProduction || !posthogKey || posthog.__loaded) return;
 
     posthog.init(posthogKey, {
       api_host: "/relay",
@@ -78,7 +79,7 @@ export default function App({ Component, pageProps }: AppProps) {
     </>
   );
 
-  if (!posthogKey) return content;
+  if (!isProduction || !posthogKey) return content;
 
   return <PostHogProvider client={posthog}>{content}</PostHogProvider>;
 }

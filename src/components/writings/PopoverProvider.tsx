@@ -10,9 +10,13 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
     let cleanup: () => void = () => {};
 
     const setup = async () => {
-      const { initWritingPopovers } = await import("@/lib/writing-popover");
-      cleanup();
-      cleanup = initWritingPopovers();
+      try {
+        const { initWritingPopovers } = await import("@/lib/writing-popover");
+        cleanup();
+        cleanup = initWritingPopovers();
+      } catch (error) {
+        console.error("Failed to initialize writing previews:", error);
+      }
     };
 
     setup();
