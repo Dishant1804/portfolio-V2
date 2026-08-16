@@ -89,7 +89,7 @@ const Header = () => {
             <span className="hidden sm:inline">//</span>
             <Link
               className="underline text-[var(--blue-color)] underline-offset-4 text-sm md:text-base"
-              href="mailto:dishantmiyani1804@gmail.com"
+              href="mailto:hi@dishant.site"
               target="_blank"
             >
               email
