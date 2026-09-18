@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Head from "next/head";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { Divider } from "@/components/ui/divider";
 
@@ -19,6 +18,7 @@ import { ChevronLeft, ChevronRight, ArrowUpLeft } from "lucide-react";
 import { TableOfContents } from "@/components/writings/toc";
 
 import "prismjs/themes/prism-tomorrow.css";
+import SEO, { siteUrl } from "@/components/SEO";
 
 interface BlogPostProps {
   post: Post;
@@ -34,21 +34,40 @@ export default function BlogPost({
   nextPost,
 }: BlogPostProps) {
   const [showButton, setShowButton] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      setProgress(progress);
+    let animationFrame: number | null = null;
 
-      setShowButton(scrollTop > 200);
+    const handleScroll = () => {
+      if (animationFrame !== null) return;
+
+      animationFrame = window.requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        progressBarRef.current?.style.setProperty(
+          "width",
+          `${Math.min(100, Math.max(0, progress))}%`,
+        );
+
+        const shouldShowButton = scrollTop > 200;
+        setShowButton((isVisible) =>
+          isVisible === shouldShowButton ? isVisible : shouldShowButton,
+        );
+        animationFrame = null;
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   useEffect(() => {
@@ -78,34 +97,45 @@ export default function BlogPost({
     day: "numeric",
     year: "numeric",
   });
+  const description = post.excerpt || post.description || "";
+  const canonicalPath = `/writing/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.title,
+    description,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      "@type": "Person",
+      name: post.author || "Dishant Miyani",
+      url: siteUrl,
+      sameAs: [
+        "https://github.com/Dishant1804",
+        "https://www.linkedin.com/in/dishantmiyani/",
+        "https://x.com/dishantwt_",
+      ],
+    },
+    mainEntityOfPage: `${siteUrl}${canonicalPath}`,
+  };
 
   return (
     <>
-      <Head>
-        <title>{`${post.title} - Dishant Miyani`}</title>
-        <meta name="robots" content="all" />
-        <meta name="description" content={`${post.excerpt}`} />
-        <meta name="theme-color" content="#fffffff" />
-        <meta httpEquiv="content-language" content="en" />
-        <meta httpEquiv="content-type" content="text/html; charset=UTF-8" />
-        <meta property="og:title" content={`${post.title} - Dishant Miyani`} />
-        <meta property="og:description" content={`${post.excerpt}`} />
-        <meta property="og:type" content="website" />
-        <meta
-          name="keywords"
-          content=" SaaS Creator, Portfolio, Blog, web development, Dishant, front end development, SaaS Creator"
-        />
-        <meta name="author" content={`${post.title} - Dishant Miyani`} />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="twitter:title" content={`${post.title} - Dishant Miyani`} />
-        <meta name="twitter:description" content={`${post.excerpt}`} />{" "}
-        <meta name="subject" content="web development" />
-      </Head>
+      <SEO
+        title={`${post.title} — Dishant Miyani`}
+        description={description}
+        path={canonicalPath}
+        type="article"
+        datePublished={post.date}
+        dateModified={post.date}
+        structuredData={articleSchema}
+      />
 
       {/* Progress Bar */}
       <div
+        ref={progressBarRef}
         className="fixed top-0 left-0 h-1 bg-zinc-900 z-50"
-        style={{ width: `${progress}%` }}
+        style={{ width: "0%" }}
       />
 
       <article className="flex flex-col gap-10 basics-prose mx-auto py-20 border border-t-0 border-b-0 ">
@@ -127,7 +157,7 @@ export default function BlogPost({
             </h1>
 
             <p className="px-10 text-sm text-muted-foreground">
-              {formattedDate} · {post.readingTime} min read
+              <time dateTime={post.date}>{formattedDate}</time> · {post.readingTime} min read · By {post.author || "Dishant Miyani"}
             </p>
           </div>
 

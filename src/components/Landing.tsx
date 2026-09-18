@@ -15,7 +15,7 @@ interface LandingProps {
 export default function Landing({ posts }: LandingProps) {
   return (
     <>
-      <article className="flex justify-between flex-col flex-wrap text-left font-medium relative">
+      <main id="main-content" className="flex justify-between flex-col flex-wrap text-left font-medium relative">
         <div className="flex justify-between flex-col gap-6 text-left relative z-10">
           <Divider />
           <Experience />
@@ -29,7 +29,7 @@ export default function Landing({ posts }: LandingProps) {
           <Blogs posts={posts} />
           <Divider />
         </div>
-      </article>
+      </main>
     </>
   );
 }

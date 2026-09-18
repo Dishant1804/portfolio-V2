@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Divider } from "./ui/divider";
 
 interface ScrollToProjectParams {
@@ -49,19 +48,52 @@ const Header = () => {
         <div className="flex flex-col gap-4 md:gap-6 px-4 md:px-10">
           <div className="flex flex-col sm:flex-row w-full justify-between items-start sm:items-center gap-4">
             <div className="flex flex-col gap-4 md:gap-6">
-              <h1 className="tracking-tight underline text-lg md:text-xl font-semibold">
+              <h2 className="tracking-tight underline text-lg md:text-xl font-semibold">
                 About
-              </h1>
-              <div className="flex flex-row gap-4">
-                <div className="flex flex-col">
-                  <h1 className="tracking-tight text-base">
-                   Hey! I'm Dishant ^_^ <br />
-                   I build things that people use, break and accidentally depend upon :P<br />
-                  </h1>
-                </div>
+              </h2>
+              <div className="flex flex-col gap-3  tracking-tight text-base leading-7">
+                <p>
+                  Hey, I&apos;m Dishant,
+                  I tinker with models and agents, and try to build things people keep coming back
+                  to. I believe that the next attempt should be better than the last one
+                  (even 1% better is a win for me), adamant enough to get
+                  it done.
+                </p>
+                <p>
+                  I love espresso, can
+                  solve a rubik&apos;s cube, when I was 8 y/o, i genuinely thought perpetual motion was possible while playing with couple of dc motors and magnets
+                </p>
               </div>
             </div>
           </div>
+          <section className="flex flex-col gap-3" aria-label="GitHub contributions">
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-sm font-medium tracking-tight">GitHub activity</h3>
+              <Link
+                className="text-xs text-[var(--blue-color)] underline underline-offset-4"
+                href="https://github.com/Dishant1804"
+                target="_blank"
+              >
+                View profile
+              </Link>
+            </div>
+            <Link
+              className="contribution-graph block w-full overflow-x-auto border-y border-primary py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--blue-color)]"
+              href="https://github.com/Dishant1804"
+              target="_blank"
+              aria-label="View Dishant's GitHub contributions"
+            >
+              {/* The chart service keeps the activity live; cobalt is this portfolio's accent. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="block h-auto min-w-[663px] max-w-none"
+                src="https://ghchart.rshah.org/0000CD/Dishant1804"
+                alt="Dishant's GitHub contribution graph for the past year"
+                width={663}
+                height={104}
+              />
+            </Link>
+          </section>
           <div className="flex gap-2 md:gap-4 flex-wrap">
             <Link
               className="underline text-[var(--blue-color)] underline-offset-4 text-sm md:text-base"

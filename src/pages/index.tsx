@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { GetStaticProps } from "next";
 
 import { getAllPosts } from "@/lib/blog";
@@ -8,6 +7,7 @@ import Header from "@/components/Header";
 import { motion } from "motion/react";
 import Landing from "@/components/Landing";
 import type { Post } from "@/types/blog";
+import SEO, { personSchema, websiteSchema } from "@/components/SEO";
 
 interface HomeProps {
   posts: Post[];
@@ -40,32 +40,11 @@ export default function Home({ posts }: HomeProps) {
 
   return (
     <>
-      <Head>
-        <title>Dishant Miyani</title>
-        <meta name="robots" content="all" />
-        <meta name="description" content="My personal portfolio website." />
-        <meta name="theme-color" content="#fffffff" />
-        <meta httpEquiv="content-language" content="en" />
-        <meta httpEquiv="content-type" content="text/html; charset=UTF-8" />
-        <meta property="og:title" content="Dishant Miyani" />
-        <meta
-          property="og:description"
-          content="My personal portfolio website."
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          name="keywords"
-          content="Dishant Miyani, SaaS Creator, Portfolio, Blog, web development, Dishant, front end development, SaaS Creator"
-        />
-        <meta name="author" content="Dishant Miyani" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="twitter:title" content="Dishant Miyani" />
-        <meta
-          name="twitter:description"
-          content="My personal portfolio website."
-        />{" "}
-        <meta name="subject" content="web development" />
-      </Head>
+      <SEO
+        title="Dishant Miyani — Backend AI Engineer and SaaS Creator"
+        description="Dishant Miyani is a backend AI engineer and SaaS creator building AI products, developer tools, and reliable infrastructure."
+        structuredData={[personSchema(), websiteSchema()]}
+      />
       <motion.div
         variants={containerVariants}
         initial="hidden"

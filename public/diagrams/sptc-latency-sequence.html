@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sPTC latency sequence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f7f4;
+      --ink: #080808;
+      --muted: #18181b;
+      --soft: #52525b;
+      --rule: rgba(8,8,8,0.12);
+      --accent: #0000cd;
+      --accent-tint: rgba(0,0,205,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Geist", system-ui, sans-serif;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 0;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--soft);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .actor { fill: #ffffff; stroke: #080808; }
+    .actor-focal { fill: rgba(0,0,205,0.08); stroke: #0000cd; }
+    .actor-text { font: 600 12px "Geist", sans-serif; fill: #080808; }
+    .actor-sub { font: 400 8px "Geist Mono", monospace; fill: #52525b; }
+    .lifeline { stroke: rgba(8,8,8,0.20); stroke-width: 1; stroke-dasharray: 3,3; }
+    .activation { fill: rgba(8,8,8,0.06); stroke: #18181b; stroke-width: 0.8; }
+    .label { font: 500 8px "Geist Mono", monospace; fill: #52525b; letter-spacing: 0.08em; }
+    .note { font: italic 16px "Instrument Serif", Georgia, serif; fill: #18181b; }
+    .legend { font: 500 8px "Geist Mono", monospace; fill: #52525b; letter-spacing: 0.12em; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 920 520" role="img" aria-labelledby="sptc-sequence-title sptc-sequence-desc">
+      <title id="sptc-sequence-title">sPTC latency sequence</title>
+      <desc id="sptc-sequence-desc">Sequence diagram showing speculative sub-agent work starting during token streaming and later returning through a future store when the real REPL reaches the call.</desc>
+      <defs>
+        <marker id="sptc-sequence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#18181b"/>
+        </marker>
+        <marker id="sptc-sequence-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#0000cd"/>
+        </marker>
+      </defs>
+      <rect width="920" height="520" fill="#f8f7f4"/>
+
+      <line x1="112" y1="108" x2="112" y2="420" class="lifeline"/>
+      <line x1="284" y1="108" x2="284" y2="420" class="lifeline"/>
+      <line x1="456" y1="108" x2="456" y2="420" class="lifeline"/>
+      <line x1="628" y1="108" x2="628" y2="420" class="lifeline"/>
+      <line x1="800" y1="108" x2="800" y2="420" class="lifeline"/>
+
+      <rect x="52" y="52" width="120" height="56" rx="6" class="actor"/>
+      <text x="112" y="80" class="actor-text" text-anchor="middle">root model</text>
+      <text x="112" y="96" class="actor-sub" text-anchor="middle">token stream</text>
+
+      <rect x="224" y="52" width="120" height="56" rx="6" class="actor-focal"/>
+      <text x="284" y="80" class="actor-text" text-anchor="middle">speculator</text>
+      <text x="284" y="96" class="actor-sub" text-anchor="middle">shadow repl</text>
+
+      <rect x="396" y="52" width="120" height="56" rx="6" class="actor"/>
+      <text x="456" y="80" class="actor-text" text-anchor="middle">future store</text>
+      <text x="456" y="96" class="actor-sub" text-anchor="middle">promise ids</text>
+
+      <rect x="568" y="52" width="120" height="56" rx="6" class="actor"/>
+      <text x="628" y="80" class="actor-text" text-anchor="middle">sub-agent</text>
+      <text x="628" y="96" class="actor-sub" text-anchor="middle">slow call</text>
+
+      <rect x="740" y="52" width="120" height="56" rx="6" class="actor"/>
+      <text x="800" y="80" class="actor-text" text-anchor="middle">real repl</text>
+      <text x="800" y="96" class="actor-sub" text-anchor="middle">final exec</text>
+
+      <rect x="108" y="132" width="8" height="148" class="activation"/>
+      <rect x="280" y="160" width="8" height="116" class="activation"/>
+      <rect x="624" y="204" width="8" height="100" class="activation"/>
+      <rect x="796" y="300" width="8" height="76" class="activation"/>
+
+      <line x1="116" y1="164" x2="276" y2="164" stroke="#18181b" stroke-width="1" marker-end="url(#sptc-sequence-arrow)"/>
+      <rect x="160" y="144" width="72" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="196" y="153" class="label" text-anchor="middle">PARTIAL CODE</text>
+
+      <line x1="288" y1="208" x2="620" y2="208" stroke="#0000cd" stroke-width="1.2" marker-end="url(#sptc-sequence-arrow-accent)"/>
+      <rect x="420" y="188" width="68" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="454" y="197" class="label" text-anchor="middle">START EARLY</text>
+
+      <line x1="628" y1="252" x2="460" y2="252" stroke="#18181b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sptc-sequence-arrow)"/>
+      <rect x="516" y="232" width="56" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="544" y="241" class="label" text-anchor="middle">RESOLVE</text>
+
+      <line x1="116" y1="304" x2="796" y2="304" stroke="#18181b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sptc-sequence-arrow)"/>
+      <rect x="420" y="284" width="72" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="456" y="293" class="label" text-anchor="middle">FINAL CELL</text>
+
+      <line x1="796" y1="348" x2="460" y2="348" stroke="#0000cd" stroke-width="1.2" marker-end="url(#sptc-sequence-arrow-accent)"/>
+      <rect x="592" y="328" width="72" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="628" y="337" class="label" text-anchor="middle">GET FUTURE</text>
+
+      <line x1="456" y1="376" x2="796" y2="376" stroke="#18181b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sptc-sequence-arrow)"/>
+      <rect x="592" y="356" width="72" height="12" rx="2" fill="#f8f7f4"/>
+      <text x="628" y="365" class="label" text-anchor="middle">RETURN NOW</text>
+
+      <path d="M108 424 H800" fill="none" stroke="rgba(8,8,8,0.20)" stroke-width="1"/>
+      <path d="M108 424 H628" fill="none" stroke="#0000cd" stroke-width="4" opacity="0.18"/>
+      <text x="356" y="456" class="note" text-anchor="middle">the slow call runs while the root model is still writing</text>
+
+      <line x1="32" y1="476" x2="888" y2="476" stroke="rgba(8,8,8,0.12)" stroke-width="0.8"/>
+      <text x="32" y="500" class="legend">LEGEND</text>
+      <line x1="112" y1="496" x2="152" y2="496" stroke="#0000cd" stroke-width="1.2" marker-end="url(#sptc-sequence-arrow-accent)"/>
+      <text x="164" y="500" class="legend">speculative work</text>
+      <line x1="324" y1="496" x2="364" y2="496" stroke="#18181b" stroke-dasharray="4,3" marker-end="url(#sptc-sequence-arrow)"/>
+      <text x="376" y="500" class="legend">return or final path</text>
+    </svg>
+  </main>
+</body>
+</html>
