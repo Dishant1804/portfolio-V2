@@ -135,7 +135,7 @@ export default function BlogPost({
       {/* Reading progress bar */}
       <div
         ref={progressBarRef}
-        className="fixed top-0 left-0 z-50 h-[2px] bg-[var(--ink-title)]"
+        className="fixed top-0 left-0 z-50 h-[2px] bg-[var(--ink-title)] transition-[width] duration-75 ease-out"
         style={{ width: "0%" }}
       />
 
@@ -144,9 +144,12 @@ export default function BlogPost({
           <Link
             href="/"
             data-no-popover="true"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--quiet)] no-underline transition-colors hover:text-[var(--ink-title)]"
+            className="group inline-flex items-center gap-1.5 text-sm text-[var(--quiet)] no-underline transition-colors duration-200 hover:text-[var(--ink-title)]"
           >
-            <ArrowLeft size={13} />
+            <ArrowLeft
+              size={13}
+              className="transition-transform duration-200 group-hover:-translate-x-0.5"
+            />
             <span>Back</span>
           </Link>
           <ThemeToggle />

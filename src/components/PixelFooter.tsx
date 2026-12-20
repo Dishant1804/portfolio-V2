@@ -1,8 +1,17 @@
 "use client";
 
+import { motion } from "motion/react";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function PixelFooter() {
   return (
-    <footer className="flex flex-col items-center gap-2.5 pt-4 text-[var(--quiet)]">
+    <motion.footer
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.45, delay: 0.24, ease: EASE }}
+      className="flex flex-col items-center gap-2.5 pt-4 text-[var(--quiet)]"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="132"
@@ -11,12 +20,12 @@ export default function PixelFooter() {
         fill="currentColor"
         shapeRendering="crispEdges"
         aria-hidden="true"
-        className="block text-[var(--quiet)]"
+        className="block text-[var(--quiet)] transition-colors duration-300"
       >
         <g className="hidden dark:inline">
-          <rect x="18" y="4" width="1" height="1" opacity="0.5" />
-          <rect x="44" y="2" width="1" height="1" opacity="0.4" />
-          <rect x="92" y="5" width="1" height="1" opacity="0.5" />
+          <rect className="star-twinkle" x="18" y="4" width="1" height="1" opacity="0.5" />
+          <rect className="star-twinkle-delay" x="44" y="2" width="1" height="1" opacity="0.4" />
+          <rect className="star-twinkle" x="92" y="5" width="1" height="1" opacity="0.5" />
           <rect x="112" y="3" width="2" height="2" opacity="0.45" />
           <rect x="113" y="2" width="1" height="1" opacity="0.25" />
         </g>
@@ -52,6 +61,6 @@ export default function PixelFooter() {
       <span className="font-mono text-xs tracking-wide text-[var(--ascii)]">
         dishant.site
       </span>
-    </footer>
+    </motion.footer>
   );
 }

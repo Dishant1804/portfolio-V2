@@ -2,15 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import ThemeToggle from "./ThemeToggle";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const Header = () => {
   return (
     <header className="flex flex-col gap-8">
-      <div className="flex items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        className="flex items-center justify-between gap-4"
+      >
         <Link
           href="/"
-          className="inline-flex items-center gap-3.5 text-xl font-medium leading-none tracking-tight text-[var(--ink-title)] no-underline"
+          className="group inline-flex items-center gap-3.5 text-xl font-medium leading-none tracking-tight text-[var(--ink-title)] no-underline"
         >
           <Image
             src="/dishant-avatar-v3.png"
@@ -18,17 +26,25 @@ const Header = () => {
             width={44}
             height={44}
             priority
-            className="h-11 w-11 shrink-0 rounded-full border border-[var(--border-subtle)] object-cover"
+            className="h-11 w-11 shrink-0 rounded-full border border-[var(--border-subtle)] object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
-          <span>Dishant</span>
+          <span className="transition-opacity duration-200 group-hover:opacity-85">
+            Dishant
+          </span>
         </Link>
 
         <nav aria-label="Appearance" className="flex items-center">
           <ThemeToggle />
         </nav>
-      </div>
+      </motion.div>
 
-      <section aria-label="About" className="flex flex-col gap-4">
+      <motion.section
+        aria-label="About"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.38, delay: 0.06, ease: EASE }}
+        className="flex flex-col gap-4"
+      >
         <p className="text-pretty text-sm leading-relaxed text-[var(--ink)]">
           Hey, I&apos;m Dishant. I&apos;m a backend AI engineer at{" "}
           <Link
@@ -59,7 +75,7 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Dishant on X"
-            className="inline-flex items-center text-[var(--quiet)] transition-colors hover:text-[var(--ink-title)]"
+            className="inline-flex items-center text-[var(--quiet)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--ink-title)]"
           >
             <svg
               width="13"
@@ -77,7 +93,7 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Dishant on GitHub"
-            className="inline-flex items-center text-[var(--quiet)] transition-colors hover:text-[var(--ink-title)]"
+            className="inline-flex items-center text-[var(--quiet)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--ink-title)]"
           >
             <svg
               width="14"
@@ -95,7 +111,7 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Dishant on LinkedIn"
-            className="inline-flex items-center text-[var(--quiet)] transition-colors hover:text-[var(--ink-title)]"
+            className="inline-flex items-center text-[var(--quiet)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--ink-title)]"
           >
             <svg
               width="14"
@@ -110,7 +126,7 @@ const Header = () => {
 
           <Link
             href="mailto:work@dishant.site"
-            className="text-[var(--quiet)] transition-colors hover:text-[var(--ink-title)] hover:underline hover:underline-offset-4"
+            className="text-[var(--quiet)] underline decoration-transparent underline-offset-4 transition-all duration-200 hover:text-[var(--ink-title)] hover:decoration-current"
           >
             work@dishant.site
           </Link>
@@ -119,12 +135,12 @@ const Header = () => {
             href="https://cal.com/dishant-miyani/meet"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--quiet)] transition-colors hover:text-[var(--ink-title)] hover:underline hover:underline-offset-4"
+            className="text-[var(--quiet)] underline decoration-transparent underline-offset-4 transition-all duration-200 hover:text-[var(--ink-title)] hover:decoration-current"
           >
             book a call ↗
           </Link>
         </nav>
-      </section>
+      </motion.section>
     </header>
   );
 };

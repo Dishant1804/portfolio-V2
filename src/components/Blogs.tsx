@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "motion/react";
 import type { Post } from "@/types/blog";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface BlogsProps {
   posts: Post[];
@@ -40,11 +45,17 @@ const Blogs = ({ posts }: BlogsProps) => {
   const grouped = groupPostsByYear(posts ?? []);
 
   return (
-    <section id="writings" className="flex flex-col gap-6">
+    <motion.section
+      id="writings"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.38, delay: 0.18, ease: EASE }}
+      className="flex flex-col gap-6"
+    >
       <h2 className="text-sm font-medium leading-5 tracking-tight text-[var(--ink-title)]">
         Writings
       </h2>
-      <div className="flex flex-col gap-4">
+      <div className="group/list flex flex-col gap-4">
         {grouped.map((group) => (
           <div
             key={group.year}
@@ -55,10 +66,13 @@ const Blogs = ({ posts }: BlogsProps) => {
             </h3>
             <ul className="flex list-none flex-col gap-4 p-0">
               {group.posts.map((post) => (
-                <li key={post.slug} className="flex flex-col gap-1 text-balance">
+                <li
+                  key={post.slug}
+                  className="flex flex-col gap-1 text-balance transition-opacity duration-200 group-hover/list:opacity-50 hover:!opacity-100"
+                >
                   <Link
                     href={`/writing/${post.slug}`}
-                    className="internal block text-sm font-normal leading-5 tracking-tight text-[var(--ink-title)] no-underline hover:underline hover:underline-offset-4"
+                    className="internal block w-fit text-sm font-normal leading-5 tracking-tight text-[var(--ink-title)] underline decoration-transparent underline-offset-4 transition-all duration-200 hover:decoration-current"
                   >
                     <span data-popover-anchor>{post.title}</span>
                   </Link>
@@ -74,7 +88,7 @@ const Blogs = ({ posts }: BlogsProps) => {
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 };
 
