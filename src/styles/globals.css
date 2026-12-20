@@ -122,14 +122,14 @@
   }
 }
 
-/* Home page shell (max-w-2xl) */
+/* Home page shell (max-w-xl) */
 .han-shell {
-  @apply mx-auto flex w-full max-w-2xl flex-col gap-8 px-6 py-12 sm:py-16;
+  @apply mx-auto flex w-full max-w-xl flex-col gap-8 px-6 py-12 sm:py-16;
 }
 
-/* Article reading shell (max-w-2xl) */
+/* Article reading shell (max-w-xl) */
 .article-shell {
-  @apply mx-auto flex w-full max-w-2xl flex-col gap-8 px-6 py-12 sm:py-16;
+  @apply mx-auto flex w-full max-w-xl flex-col gap-8 px-6 py-12 sm:py-16;
 }
 
 /* Subtle inline underline link (han.dev style) */
