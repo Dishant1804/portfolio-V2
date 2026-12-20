@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GetStaticProps, GetStaticPaths } from "next";
-import { Divider } from "@/components/ui/divider";
-
 import {
   createPreviewHtml,
   getAllPosts,
@@ -12,11 +10,10 @@ import {
 } from "@/lib/blog";
 import { WritingPreviewSource } from "@/components/writings/WritingPreviewSource";
 import type { Post, NavigationPost } from "@/types/blog";
-
-import { ChevronLeft, ChevronRight, ArrowUpLeft } from "lucide-react";
-
+import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { TableOfContents } from "@/components/writings/toc";
-
+import ThemeToggle from "@/components/ThemeToggle";
+import PixelFooter from "@/components/PixelFooter";
 import "prismjs/themes/prism-tomorrow.css";
 import SEO, { siteUrl } from "@/components/SEO";
 
@@ -50,12 +47,12 @@ export default function BlogPost({
 
         progressBarRef.current?.style.setProperty(
           "width",
-          `${Math.min(100, Math.max(0, progress))}%`,
+          `${Math.min(100, Math.max(0, progress))}%`
         );
 
         const shouldShowButton = scrollTop > 200;
         setShowButton((isVisible) =>
-          isVisible === shouldShowButton ? isVisible : shouldShowButton,
+          isVisible === shouldShowButton ? isVisible : shouldShowButton
         );
         animationFrame = null;
       });
@@ -78,7 +75,7 @@ export default function BlogPost({
         await import("prismjs/components/prism-jsx" as any);
         await import("prismjs/components/prism-typescript" as any);
         await import("prismjs/components/prism-bash" as any);
-        
+
         Prism.highlightAll();
       } catch (error) {
         console.error("Failed to load Prism.js:", error);
@@ -92,11 +89,15 @@ export default function BlogPost({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const formattedDate = new Date(`${post.date}T00:00:00Z`).toLocaleDateString(
+    "en-US",
+    {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }
+  );
   const description = post.excerpt || post.description || "";
   const canonicalPath = `/writing/${post.slug}`;
   const articleSchema = {
@@ -122,7 +123,7 @@ export default function BlogPost({
   return (
     <>
       <SEO
-        title={`${post.title} — Dishant Miyani`}
+        title={`${post.title} - Dishant Miyani`}
         description={description}
         path={canonicalPath}
         type="article"
@@ -131,68 +132,69 @@ export default function BlogPost({
         structuredData={articleSchema}
       />
 
-      {/* Progress Bar */}
+      {/* Reading progress bar */}
       <div
         ref={progressBarRef}
-        className="fixed top-0 left-0 h-1 bg-zinc-900 z-50"
+        className="fixed top-0 left-0 z-50 h-[2px] bg-[var(--ink-title)]"
         style={{ width: "0%" }}
       />
 
-      <article className="flex flex-col gap-10 basics-prose mx-auto py-20 border border-t-0 border-b-0 ">
-        <div className="px-10 ">
+      <article id="main-content" className="article-shell">
+        <header className="flex items-center justify-between gap-4">
           <Link
             href="/"
             data-no-popover="true"
-            className="text-muted-foreground flex items-center gap-1 text-sm underline w-fit"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--quiet)] no-underline transition-colors hover:text-[var(--ink-title)]"
           >
-            <ArrowUpLeft size={12} /> Home
+            <ArrowLeft size={13} />
+            <span>Back</span>
           </Link>
+          <ThemeToggle />
+        </header>
+
+        <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-8">
+          <h1 className="text-balance text-2xl font-medium leading-snug tracking-tight text-[var(--ink-title)] sm:text-3xl">
+            {post.title}
+          </h1>
+          <p className="font-mono text-xs text-[var(--quiet)]">
+            <time dateTime={post.date}>{formattedDate}</time> ·{" "}
+            {post.readingTime} min read · {post.author || "Dishant Miyani"}
+          </p>
         </div>
-        <div className="dark:prose-invert max-w-none flex flex-col gap-2">
-          <Divider />
 
-          <div className="flex flex-col gap-4 py-14">
-            <h1 className="px-10 text-2xl sm:text-4xl font-semibold text-[var(--blue-color)]">
-              {post.title}
-            </h1>
+        <TableOfContents headings={post.headings || []} />
 
-            <p className="px-10 text-sm text-muted-foreground">
-              <time dateTime={post.date}>{formattedDate}</time> · {post.readingTime} min read · By {post.author || "Dishant Miyani"}
-            </p>
-          </div>
+        <div
+          className="prose max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+          suppressHydrationWarning
+        />
 
-          <Divider />
-
-          <TableOfContents headings={post.headings || []} />
-          <div
-            className="prose text-justify max-sm:text-pretty px-10 py-10 max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-            suppressHydrationWarning
+        <div className="writing-popover-source">
+          <WritingPreviewSource
+            post={post}
+            formattedDate={formattedDate}
+            previewHtml={previewHtml}
           />
-
-          <div className="writing-popover-source">
-            <WritingPreviewSource
-              post={post}
-              formattedDate={formattedDate}
-              previewHtml={previewHtml}
-            />
-          </div>
         </div>
-        {/* blog navigation */}
-        <nav className="container mx-auto px-4 py-8 pb-20 border-t">
-          <div className="flex justify-between items-center gap-4">
+
+        <nav
+          aria-label="Article navigation"
+          className="border-t border-[var(--border-subtle)] pt-8"
+        >
+          <div className="flex items-start justify-between gap-6">
             {prevPost ? (
               <Link
                 href={`/writing/${prevPost.slug}`}
-                className="internal flex-1 group"
+                className="internal group flex flex-1 flex-col gap-1 no-underline"
               >
-                <div className="flex items-center gap-2 text-muted-foreground group-hover:text-primary">
-                  <ChevronLeft className="h-4 w-4" />
-                  <span className="text-sm">Previous</span>
+                <div className="flex items-center gap-1 font-mono text-xs text-[var(--quiet)] group-hover:text-[var(--ink-title)]">
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <span>Previous</span>
                 </div>
                 <p
                   data-popover-anchor
-                  className="text-lg font-medium mt-1 line-clamp-1"
+                  className="line-clamp-1 text-sm font-normal text-[var(--ink-title)] group-hover:underline group-hover:underline-offset-4"
                 >
                   {prevPost.title}
                 </p>
@@ -204,15 +206,15 @@ export default function BlogPost({
             {nextPost ? (
               <Link
                 href={`/writing/${nextPost.slug}`}
-                className="internal flex-1 text-right group"
+                className="internal group flex flex-1 flex-col items-end gap-1 text-right no-underline"
               >
-                <div className="flex items-center justify-end gap-2 text-muted-foreground group-hover:text-primary">
-                  <span className="text-sm">Next</span>
-                  <ChevronRight className="h-4 w-4" />
+                <div className="flex items-center justify-end gap-1 font-mono text-xs text-[var(--quiet)] group-hover:text-[var(--ink-title)]">
+                  <span>Next</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
                 </div>
                 <p
                   data-popover-anchor
-                  className="text-lg font-medium mt-1 line-clamp-1"
+                  className="line-clamp-1 text-sm font-normal text-[var(--ink-title)] group-hover:underline group-hover:underline-offset-4"
                 >
                   {nextPost.title}
                 </p>
@@ -222,27 +224,33 @@ export default function BlogPost({
             )}
           </div>
         </nav>
+
+        <PixelFooter />
       </article>
 
-      {/* scroll to top button */}
       <button
+        type="button"
         onClick={scrollToTop}
-        className={`fixed bottom-4 right-4 w-10 h-10 transition-all duration-300 ease-in-out bg-zinc-900 rounded-full text-white text-center justify-center flex-col items-center flex ${
+        aria-label="Scroll to top"
+        className={`fixed bottom-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--paper)] text-[var(--quiet)] transition-all duration-200 hover:text-[var(--ink-title)] ${
           showButton
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-10 pointer-events-none"
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="25"
-          height="25"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
         >
-          <path
-            fill="currentColor"
-            d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425t.375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.712.3t-.713-.3L13 7.825V19q0 .425-.288.713T12 20t-.712-.288T11 19z"
-          />
+          <path d="m18 15-6-6-6 6" />
         </svg>
       </button>
     </>
@@ -270,10 +278,7 @@ export const getStaticProps: GetStaticProps<BlogPostProps> = async ({
   const { html, headings } = await markdownToHtml(currentPost.content);
   const previewHtml = createPreviewHtml(html, currentPost.excerpt);
 
-  // Find current post index
   const currentIndex = posts.findIndex((post) => post.slug === params!.slug);
-
-  // Get previous and next posts
   const prevPost =
     currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
   const nextPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
@@ -284,7 +289,7 @@ export const getStaticProps: GetStaticProps<BlogPostProps> = async ({
       post: {
         ...currentPost,
         content: html,
-        headings: headings,
+        headings,
         readingTime,
       },
       prevPost: prevPost

@@ -11,7 +11,7 @@ const experience: Experience[] = [
   },
   {
     id: "2",
-    title: "Contributor under Google Summer of Code",
+    title: "GSoC Contributor",
     company: "OWASP Foundation",
     link: "https://owasp.org/",
     timeline: "Jun 2025 - Nov 2025",

@@ -1,50 +1,66 @@
-import Image from "next/image";
 import Link from "next/link";
-import { FiArrowUpRight } from "react-icons/fi";
 import experience from "@/data/experience";
+import type { Experience as ExperienceItem } from "@/types/data";
+
+function extractYear(timeline: string): string {
+  const match = timeline.match(/\b(20\d{2})\b/);
+  return match ? match[1] : "";
+}
+
+function groupByYear(items: ExperienceItem[]) {
+  const groups: { year: string; items: ExperienceItem[] }[] = [];
+
+  for (const item of items) {
+    const year = extractYear(item.timeline);
+    const existing = groups.find((g) => g.year === year);
+    if (existing) {
+      existing.items.push(item);
+    } else {
+      groups.push({ year, items: [item] });
+    }
+  }
+
+  return groups;
+}
 
 const Experience = () => {
+  const grouped = groupByYear(experience);
+
   return (
-    <div
-      id="project"
-      className="flex flex-col items-center w-full justify-between text-left gap-6 px-4 sm:px-6 md:px-10"
-    >
-      <h2 className="tracking-tight underline items-start w-full text-lg sm:text-xl font-semibold ">
+    <section id="experience" className="flex flex-col gap-6">
+      <h2 className="text-sm font-medium leading-5 tracking-tight text-[var(--ink-title)]">
         Experience
       </h2>
-      <ul className="flex flex-col gap-4 sm:gap-4 w-full">
-        {experience.map((exp, index) => (
-          <li
-            key={index}
-            className="flex items-start sm:items-center text-left gap-2 w-full justify-between flex-col sm:flex-row"
+      <div className="flex flex-col gap-4">
+        {grouped.map((group) => (
+          <div
+            key={group.year}
+            className="grid grid-cols-[4rem_minmax(0,1fr)] items-start sm:grid-cols-[5rem_minmax(0,1fr)]"
           >
-            <div className="flex flex-row items-center leading-relaxed gap-3 w-full sm:w-auto">
-              {/* <Image
-                src={exp.imgsrc}
-                alt=""
-                height={40}
-                width={40}
-                className="rounded-full hidden sm:flex"
-              /> */}
-              <div className="flex flex-col items-start leading-relaxed flex-1">
-                <Link
-                  className="flex items-center gap-1 font-medium text-[var(--blue-color)] w-full"
-                  target="_blank"
-                  href={exp.link}
-                >
-                  {exp.company}
-                  <FiArrowUpRight className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
-                </Link>
-                <h4 className="text-xs sm:text-sm">{exp.title}</h4>
-              </div>
-            </div>
-            <p className="opacity-80 text-xs sm:text-sm md:text-base mt-2 sm:mt-0 self-start sm:self-center">
-              {exp.timeline}
-            </p>
-          </li>
+            <h3 className="font-mono text-xs font-normal leading-5 tabular-nums text-[var(--quiet)]">
+              {group.year}
+            </h3>
+            <ul className="flex list-none flex-col gap-4 p-0">
+              {group.items.map((exp) => (
+                <li key={exp.id} className="flex flex-col gap-1">
+                  <Link
+                    href={exp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm font-normal leading-5 tracking-tight text-[var(--ink-title)] no-underline hover:underline hover:underline-offset-4"
+                  >
+                    {exp.company}
+                  </Link>
+                  <span className="block text-xs leading-5 text-[var(--quiet)]">
+                    {exp.title} · {exp.timeline}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
-    </div>
+      </div>
+    </section>
   );
 };
 

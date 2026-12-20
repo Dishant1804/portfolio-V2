@@ -37,7 +37,16 @@ export default function SEO({
       <meta name="description" content={description} />
       <meta name="robots" content="index,follow" />
       <meta name="author" content="Dishant Miyani" />
-      <meta name="theme-color" content="#ffffff" />
+      <meta
+        name="theme-color"
+        content="#fdfdfc"
+        media="(prefers-color-scheme: light)"
+      />
+      <meta
+        name="theme-color"
+        content="#121213"
+        media="(prefers-color-scheme: dark)"
+      />
       <meta name="referrer" content="strict-origin-when-cross-origin" />
       <link rel="canonical" href={url} />
 

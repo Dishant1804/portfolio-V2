@@ -11,43 +11,32 @@ export function TableOfContents({ headings = [] }: TableOfContentsProps) {
   }
 
   return (
-    <div className="w-full p-0">
-      <div className="border-b px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
-        <div className="p-0">
-          <h2 className="font-medium text-sm sm:text-base">
-            Table of Contents
-          </h2>
-        </div>
-        <div>
-          <nav className="flex flex-col space-y-1 sm:space-y-2 mt-3 sm:mt-4">
-            {headings.map((heading) => (
-              <Link
-                key={heading.id}
-                href={`#${heading.id}`}
-                className={`text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base ${
-                  heading.level === 2
-                    ? "pl-2 sm:pl-4"
-                    : heading.level === 3
-                    ? "pl-4 sm:pl-8"
-                    : heading.level === 4
-                    ? "pl-6 sm:pl-12"
-                    : ""
-                }`}
-              >
-                {heading.level === 2
-                  ? "• "
-                  : heading.level === 3
-                  ? "◦ "
-                  : heading.level === 4
-                  ? "◦ "
-                  : ""}
-                {"  "}
-                {heading.text}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
+    <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-8">
+      <h2 className="text-sm font-medium tracking-tight text-[var(--ink-title)]">
+        Table of Contents
+      </h2>
+      <nav aria-label="Table of contents" className="flex flex-col gap-1.5">
+        {headings.map((heading) => (
+          <Link
+            key={heading.id}
+            href={`#${heading.id}`}
+            className={`inline-flex items-baseline gap-2 text-sm leading-5 text-[var(--quiet)] no-underline transition-colors hover:text-[var(--ink-title)] ${
+              heading.level === 2
+                ? "pl-0"
+                : heading.level === 3
+                ? "pl-4"
+                : heading.level >= 4
+                ? "pl-8"
+                : ""
+            }`}
+          >
+            <span className="text-[var(--ascii)]" aria-hidden="true">
+              {heading.level === 2 ? "•" : "◦"}
+            </span>
+            <span>{heading.text}</span>
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

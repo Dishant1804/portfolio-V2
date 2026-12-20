@@ -13,8 +13,8 @@ export function WritingPreviewSource({
 }: WritingPreviewSourceProps) {
   return (
     <article className="popover-hint writing-preview" aria-hidden="true">
-      <h2 className="writing-preview__title font-bold text-[var(--blue-color)]">{post.title}</h2>
-      <p className="writing-preview__meta ">
+      <h2 className="writing-preview__title">{post.title}</h2>
+      <p className="writing-preview__meta">
         {formattedDate} · {post.readingTime} min read
       </p>
       {post.tags && post.tags.length > 0 && (

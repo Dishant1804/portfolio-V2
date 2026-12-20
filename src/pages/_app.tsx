@@ -2,21 +2,38 @@ import "../styles/globals.css";
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import type { AppProps } from "next/app";
 import { PopoverProvider } from "@/components/writings/PopoverProvider";
 
-const jetBrains_Mono = JetBrains_Mono({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const isProduction = process.env.NODE_ENV === "production";
 
 export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    document.documentElement.classList.add(geist.variable, geistMono.variable);
+    return () => {
+      document.documentElement.classList.remove(
+        geist.variable,
+        geistMono.variable
+      );
+    };
+  }, []);
+
   useEffect(() => {
     if (!isProduction || !posthogKey || posthog.__loaded) return;
 
@@ -25,27 +42,21 @@ export default function App({ Component, pageProps }: AppProps) {
       ui_host: "https://us.posthog.com",
       person_profiles: "identified_only",
       defaults: "2025-05-24",
-      loaded: (posthog) => {
-        if (process.env.NODE_ENV === "development") posthog.debug();
+      loaded: (ph) => {
+        if (process.env.NODE_ENV === "development") ph.debug();
       },
     });
   }, []);
 
   const content = (
-    <>
-      <Link
-        href="#main-content"
-        className="sr-only focus:not-sr-only text-sm"
-      >
+    <div className={`${geist.variable} ${geistMono.variable} font-sans`}>
+      <Link href="#main-content" className="sr-only focus:not-sr-only text-sm">
         Skip to main content
       </Link>
       <PopoverProvider>
-        <Component
-          {...pageProps}
-          className={`${jetBrains_Mono.className} ${jetBrains_Mono.variable}`}
-        />
+        <Component {...pageProps} />
       </PopoverProvider>
-    </>
+    </div>
   );
 
   if (!isProduction || !posthogKey) return content;
