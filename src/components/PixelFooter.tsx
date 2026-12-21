@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -10,8 +11,16 @@ export default function PixelFooter() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.45, delay: 0.24, ease: EASE }}
-      className="flex flex-col items-center gap-2.5 pt-4 text-[var(--quiet)]"
+      className="flex flex-col items-center gap-2 text-[var(--quiet)]"
     >
+      <p className="text-balance text-center text-xs leading-5 text-[var(--quiet)]">
+        Building something cool, want to work together, or chill over coffee?{" "}
+        <Link href="mailto:work@dishant.site" className="inline-link">
+          Hit me up
+        </Link>
+        .
+      </p>
+
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="132"

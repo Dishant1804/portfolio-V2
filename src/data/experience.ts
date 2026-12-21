@@ -12,9 +12,9 @@ const experience: Experience[] = [
   {
     id: "2",
     title: "GSoC Contributor",
-    company: "OWASP Foundation",
+    company: "OWASP",
     link: "https://owasp.org/",
-    timeline: "Jun 2025 - Nov 2025",
+    timeline: "May 2025 - Nov 2025",
     imgsrc: "/owasp.png",
   },
   {
